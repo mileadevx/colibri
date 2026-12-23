@@ -14,7 +14,7 @@ permissions:
 jobs:
   engine:
     name: Engine (Linux, CPU)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: Build colibri + inkling
@@ -38,7 +38,7 @@ jobs:
   # syntax instead.
   docker:
     name: Container image
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: Build the slim image
@@ -79,7 +79,7 @@ jobs:
   # reproduces it locally.
   sanitizers:
     name: Sanitizers (ASan + UBSan)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: C suite under ASan + UBSan
@@ -103,7 +103,7 @@ jobs:
   # tier initialises, and the code path executes at all.
   vulkan:
     name: Vulkan (Lavapipe, software)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: Install the Vulkan toolchain and a software driver
@@ -146,7 +146,7 @@ jobs:
 
   musl:
     name: musl libc (Alpine)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: alpine:3.24
     steps:
       # #1430: colibri did not compile against musl, because malloc_trim is a
@@ -364,7 +364,7 @@ jobs:
 
   engine-cuda-syntax:
     name: CUDA syntax check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: Install CUDA toolkit (compiler only)
@@ -396,7 +396,7 @@ jobs:
 
   qwen36-tiny-check:
     name: Qwen3.6 tiny oracle (token-exact + ASan/UBSan)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -623,7 +623,7 @@ jobs:
 
   olmoe-tiny-check:
     name: OLMoE tiny oracle (token-exact + dashboard HITS)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -676,7 +676,7 @@ jobs:
 
   dsv41-tiny-check:
     name: DeepSeek V4.1 tiny oracle (engram + DSA + fp4 experts + vision)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -819,7 +819,7 @@ jobs:
 
   qwen38-tiny-check:
     name: Qwen3.8 tiny oracle (GDN + QSA + PLE + MoE)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -874,7 +874,7 @@ jobs:
 
   inkling-oracle:
     name: Inkling oracle (token-exact vs transformers)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -928,7 +928,7 @@ jobs:
   # two identical greedy runs diverging.
   efficiency:
     name: Efficiency suite (tiny oracle)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1013,7 +1013,7 @@ jobs:
   # (bind to port 0), so it is safe on a shared runner.
   cluster-parity:
     name: Cluster parity gate (fmt6/fmt4, token-exact)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1032,7 +1032,7 @@ jobs:
 
   engine-hip-syntax:
     name: HIP syntax check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: Free runner disk
@@ -1200,7 +1200,7 @@ jobs:
 
   web:
     name: Web UI
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: web
@@ -1219,7 +1219,7 @@ jobs:
 
   python:
     name: Python tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1238,7 +1238,7 @@ jobs:
 
   gguf:
     name: GGUF reader + converter tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
