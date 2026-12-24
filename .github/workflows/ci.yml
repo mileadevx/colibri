@@ -181,7 +181,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: self-hosted
             name: linux
             shell: bash
             v4: "1"
