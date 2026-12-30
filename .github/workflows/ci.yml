@@ -198,7 +198,7 @@ jobs:
             # GitHub shells are format strings: 'msys2 {0}', never bare 'msys2'.
             shell: "msys2 {0}"
             v4: "1"
-    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER_ARM || matrix.os }}
     defaults:
       run:
         shell: ${{ matrix.shell }}
@@ -1288,7 +1288,7 @@ jobs:
   # runner. As on x86, allow two TF near ties; greedy remains exact.
   oracle-arm:
     name: ARM (engines + NEON kernel exactness + tiny oracle)
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_ARM || 'ubuntu-24.04-arm' }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
