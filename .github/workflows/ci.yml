@@ -14,7 +14,7 @@ permissions:
 jobs:
   engine:
     name: Engine (Linux, CPU)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: Build colibri + inkling
@@ -38,7 +38,7 @@ jobs:
   # syntax instead.
   docker:
     name: Container image
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: Build the slim image
@@ -79,7 +79,7 @@ jobs:
   # reproduces it locally.
   sanitizers:
     name: Sanitizers (ASan + UBSan)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: C suite under ASan + UBSan
@@ -103,7 +103,7 @@ jobs:
   # tier initialises, and the code path executes at all.
   vulkan:
     name: Vulkan (Lavapipe, software)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install the Vulkan toolchain and a software driver
@@ -146,7 +146,7 @@ jobs:
 
   musl:
     name: musl libc (Alpine)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     container: alpine:3.24
     steps:
       # #1430: colibri did not compile against musl, because malloc_trim is a
@@ -181,7 +181,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: self-hosted
+          - os: ubuntu-latest
             name: linux
             shell: bash
             v4: "1"
@@ -198,7 +198,7 @@ jobs:
             # GitHub shells are format strings: 'msys2 {0}', never bare 'msys2'.
             shell: "msys2 {0}"
             v4: "1"
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.os }}
     defaults:
       run:
         shell: ${{ matrix.shell }}
@@ -364,7 +364,7 @@ jobs:
 
   engine-cuda-syntax:
     name: CUDA syntax check
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install CUDA toolkit (compiler only)
@@ -396,7 +396,7 @@ jobs:
 
   qwen36-tiny-check:
     name: Qwen3.6 tiny oracle (token-exact + ASan/UBSan)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -623,7 +623,7 @@ jobs:
 
   olmoe-tiny-check:
     name: OLMoE tiny oracle (token-exact + dashboard HITS)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -676,7 +676,7 @@ jobs:
 
   dsv41-tiny-check:
     name: DeepSeek V4.1 tiny oracle (engram + DSA + fp4 experts + vision)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -819,7 +819,7 @@ jobs:
 
   qwen38-tiny-check:
     name: Qwen3.8 tiny oracle (GDN + QSA + PLE + MoE)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -874,7 +874,7 @@ jobs:
 
   inkling-oracle:
     name: Inkling oracle (token-exact vs transformers)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -928,7 +928,7 @@ jobs:
   # two identical greedy runs diverging.
   efficiency:
     name: Efficiency suite (tiny oracle)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1013,7 +1013,7 @@ jobs:
   # (bind to port 0), so it is safe on a shared runner.
   cluster-parity:
     name: Cluster parity gate (fmt6/fmt4, token-exact)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1032,7 +1032,7 @@ jobs:
 
   engine-hip-syntax:
     name: HIP syntax check
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - name: Free runner disk
@@ -1200,7 +1200,7 @@ jobs:
 
   web:
     name: Web UI
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: web
@@ -1219,7 +1219,7 @@ jobs:
 
   python:
     name: Python tests
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1238,7 +1238,7 @@ jobs:
 
   gguf:
     name: GGUF reader + converter tests
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -1288,7 +1288,7 @@ jobs:
   # runner. As on x86, allow two TF near ties; greedy remains exact.
   oracle-arm:
     name: ARM (engines + NEON kernel exactness + tiny oracle)
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
